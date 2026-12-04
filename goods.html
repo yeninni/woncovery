@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>굿즈 목록 | WONCOVERY</title>
+<meta name="description" content="26/27 유니폼, 응원용품, 무신사 윈터 콜렉션, 픽스팟 폰케이스까지. 장충 픽업으로 담아 보세요.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="assets/fonts/PretendardVariable.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/goods.css">
+</head>
+<body data-page="goods">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="WONCOVERY 홈">
+      <svg class="brand-mark" viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges">
+        <rect x="2" y="2" width="16" height="16" fill="#003b73"/>
+        <rect x="4" y="4" width="5" height="5" fill="#ffffff"/>
+        <rect x="11" y="4" width="5" height="5" fill="#6fd0bb"/>
+        <rect x="4" y="11" width="5" height="5" fill="#6fd0bb"/>
+        <rect x="11" y="11" width="5" height="5" fill="#ffffff"/>
+      </svg>
+      WONCOVERY
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="index.html">가상 굿즈존</a>
+      <a href="goods.html" aria-current="page">굿즈 목록</a>
+      <a href="pickup.html">장충 픽업</a>
+      <a href="goods.html#marking">선수별 마킹</a>
+    </nav>
+    <span class="venue-badge"><span class="dot" aria-hidden="true"></span>서울 장충체육관</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap page-head">
+    <div class="page-head-row">
+      <div>
+        <p class="eyebrow">GOODS CATALOG</p>
+        <h1>굿즈 목록</h1>
+        <p class="desc">경기일 현장 재고와 온라인 재고를 함께 표시합니다. 담아 둔 상품은 장충 픽업에서 수령 시간을 예약할 수 있습니다.</p>
+      </div>
+      <div class="catalog-status">
+        <span class="catalog-count" data-catalog-count>14종</span>
+        <span class="catalog-time" data-catalog-time>12:00 기준</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap goods-layout">
+    <div class="goods-main">
+      <div class="filter-bar" role="group" aria-label="카테고리 필터">
+        <button type="button" data-filter="all" aria-pressed="true">전체 <span>14</span></button>
+        <button type="button" data-filter="uniform" aria-pressed="false">유니폼 <span>5</span></button>
+        <button type="button" data-filter="cheer" aria-pressed="false">응원용품 <span>5</span></button>
+        <button type="button" data-filter="collab" aria-pressed="false">콜라보 <span>2</span></button>
+        <button type="button" data-filter="custom" aria-pressed="false">커스텀 <span>1</span></button>
+        <button type="button" data-filter="marking" aria-pressed="false">마킹 <span>1</span></button>
+      </div>
+      <div class="goods-grid" id="goodsGrid"></div>
+      <p class="grid-note">표시된 재고는 시뮬레이션 값입니다. 품절 상품은 다음 경기일 수령으로 예약할 수 있습니다.</p>
+    </div>
+
+    <aside class="cart-panel card" id="cartPanel" aria-label="픽업 장바구니">
+      <div class="cart-head">
+        <h2>픽업 장바구니</h2>
+        <span class="cart-count" data-cart-count>0</span>
+      </div>
+      <div class="cart-body" data-cart-body></div>
+      <div class="cart-foot">
+        <div class="cart-total"><span>상품 합계</span><strong data-cart-total>0원</strong></div>
+        <a class="btn btn-primary btn-block" href="pickup.html" data-cart-cta>장충 픽업 예약</a>
+        <p class="cart-note">결제는 제안용 시뮬레이션으로 진행되지 않습니다.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="wrap section marking-section" id="marking" aria-labelledby="marking-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">PLAYER MARKING</p>
+        <h2 id="marking-title">선수별 마킹</h2>
+        <p class="desc">2026-27 등록 명단 기준입니다. 등번호를 고르면 유니폼 옵션까지 한 번에 담깁니다. 마킹은 접수 후 15분이면 픽업 데스크에서 받을 수 있습니다.</p>
+      </div>
+      <span class="tag tag-blue">마킹 추가 20,000원</span>
+    </div>
+    <ul class="player-grid" id="playerGrid"></ul>
+    <p class="grid-note">이상현은 2026년 상무 입대로 등록 명단에서 빠졌습니다. 등번호와 포지션은 KOVO 등록 정보를 따랐습니다.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">WONCOVERY</p>
+      <p class="footer-copy">서울 우리카드 우리WON 배구단 굿즈존과 픽업 서비스 제안</p>
+    </div>
+    <p class="footer-note">본 사이트는 제안용 시뮬레이션입니다. 실제 결제와 상품 수령은 이루어지지 않습니다. 상품명과 가격은 KOVO 스토어 공개 정보를 기준으로 했고, 예상가로 표시한 상품은 제안 단계의 가정입니다.</p>
+  </div>
+</footer>
+
+<div class="cart-bar" data-cart-bar>
+  <div class="cart-bar-copy"><span data-cart-count>0</span> <strong data-cart-total>0원</strong></div>
+  <a class="btn btn-primary btn-sm" href="pickup.html">픽업 예약</a>
+</div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/product-art.js"></script>
+<script src="assets/js/option-dialog.js"></script>
+<script src="assets/js/goods.js"></script>
+</body>
+</html>
