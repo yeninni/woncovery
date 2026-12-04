@@ -172,6 +172,9 @@
     ctx.fillRect(x + 60, y + 7, 46, 1);
     for (var j = 0; j < 3; j++) {
       var jx = x + 62 + j * 15;
+      ctx.fillStyle = PAL.furnitureEdge;
+      ctx.fillRect(jx + 6, y + 7, 1, 2);
+      ctx.fillRect(jx + 5, y + 8, 3, 1);
       ctx.fillStyle = j === 0 ? '#f3f0e8' : j === 1 ? '#dfe9f1' : '#f3f0e8';
       ctx.fillRect(jx + 2, y + 9, 10, 16);
       ctx.fillRect(jx, y + 9, 2, 9);
@@ -372,12 +375,13 @@
 
     function syncBubble() {
       if (!bubble) return;
-      bubble.textContent = state.bubbleText || bubbleFor(currentZone());
+      var text = state.bubbleText || bubbleFor(currentZone());
+      bubble.textContent = text;
       var left = Math.max(14, Math.min(86, (state.x / W) * 100));
       var top = ((state.y - 49) / H) * 100;
       bubble.style.left = left + '%';
       bubble.style.top = top + '%';
-      bubble.classList.toggle('is-hidden', state.bubbleText === '');
+      bubble.classList.toggle('is-hidden', !text);
     }
 
     function setStatus() {
@@ -646,6 +650,7 @@
           state.tour = false;
           state.bubbleText = '';
           setStatus();
+          syncBubble();
           return;
         }
         var id = order[i++];
