@@ -75,7 +75,7 @@
     }
 
     var mc = markingCount();
-    prepNote.textContent = mc ? '마킹 ' + mc + '건, 준비 30분 반영' : '마킹 준비 30분 반영';
+    prepNote.textContent = mc ? '마킹 ' + mc + '건, 준비 30분 반영' : '준비 30분 반영';
 
     var stillThere = (sc.slots || []).some(function (s) { return s.t === selectedSlot && s.left > 0; });
     if (!stillThere) selectedSlot = null;
