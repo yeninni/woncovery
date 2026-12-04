@@ -212,7 +212,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 260px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: #fff;
   box-shadow: 0 16px 40px rgba(0, 59, 115, 0.08);

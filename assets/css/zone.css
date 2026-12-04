@@ -15,6 +15,7 @@
   line-height: 1.24;
   letter-spacing: -0.05em;
   font-weight: 800;
+  color: var(--navy);
 }
 
 .hero-desc {
@@ -46,9 +47,31 @@
 
 /* match card */
 
+.match-guide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 140px;
+  padding: 8px 12px;
+  background:
+    linear-gradient(#ffffff18 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, #ffffff18 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(115deg, #0055a9, #0077cb);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.match-guide img {
+  display: block;
+  width: auto;
+  height: 124px;
+}
+
 .match-card {
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: #fff;
   box-shadow: 0 14px 34px rgba(0, 59, 115, 0.07);
@@ -84,7 +107,7 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 8px;
-  padding: 26px 18px 20px;
+  padding: 16px 18px 14px;
   text-align: center;
 }
 
@@ -157,7 +180,7 @@
   gap: 26px;
   padding: 15px 20px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: #fff;
 }
 
@@ -195,7 +218,7 @@
 
 .map-card {
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: #fff;
 }
@@ -206,12 +229,12 @@
   justify-content: space-between;
   gap: 12px;
   padding: 11px 16px;
-  border-bottom: 1px solid var(--line);
+  background: var(--navy);
   font-size: 11px;
-  color: var(--muted);
+  color: #fff;
 }
 
-.map-clock { font-weight: 600; color: var(--blue); }
+.map-clock { font-weight: 600; color: #b9eeff; }
 
 .map-stage {
   position: relative;
@@ -447,7 +470,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: #fff;
   margin: 0;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>가상 굿즈존 | WONCOVERY</title>
 <meta name="description" content="우리카드 우리WON 배구단의 가상 굿즈존과 장충 픽업 서비스 제안. 구역별 재고와 대기를 확인하고 수령 시간을 예약하세요.">
-<meta name="theme-color" content="#003b73">
+<meta name="theme-color" content="#063671">
 <meta property="og:type" content="website">
 <meta property="og:title" content="가상 굿즈존 | WONCOVERY">
 <meta property="og:description" content="우리카드 우리WON 배구단의 가상 굿즈존과 장충 픽업 서비스 제안. 구역별 재고와 대기를 확인하고 수령 시간을 예약하세요.">
@@ -20,10 +20,10 @@
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="WONCOVERY 홈">
       <svg class="brand-mark" viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges">
-        <rect x="2" y="2" width="16" height="16" fill="#003b73"/>
+        <rect x="2" y="2" width="16" height="16" fill="#063671"/>
         <rect x="4" y="4" width="5" height="5" fill="#ffffff"/>
-        <rect x="11" y="4" width="5" height="5" fill="#6fd0bb"/>
-        <rect x="4" y="11" width="5" height="5" fill="#6fd0bb"/>
+        <rect x="11" y="4" width="5" height="5" fill="#67d8ff"/>
+        <rect x="4" y="11" width="5" height="5" fill="#67d8ff"/>
         <rect x="11" y="11" width="5" height="5" fill="#ffffff"/>
       </svg>
       WONCOVERY
@@ -60,6 +60,10 @@
       <div class="match-top">
         <span>NEXT HOME GAME</span>
         <span class="match-badge">가상 시뮬레이션</span>
+      </div>
+      <div class="match-guide">
+        <img data-guide-portrait src="assets/images/woori-guide.webp" width="268" height="480" alt="갈색 단발에 우리카드 우리WON 유니폼을 입은 픽셀 캐릭터">
+        <span>우리WON 픽셀 가이드</span>
       </div>
       <div class="match-teams">
         <div class="team">
@@ -220,7 +224,7 @@
 <script src="assets/js/zone-map.js"></script>
 <script>
 (function () {
-  WONZone.mount(document.querySelector('.zone-layout'));
+  WONZone.mount(document.querySelector('.zone-layout'), document.querySelector('[data-guide-portrait]'));
 
   // scenario controls
   var buttons = document.querySelectorAll('[data-scenario]');

@@ -4,12 +4,12 @@
 
   var W = 300, H = 200;
   var PAL = {
-    floor: '#f7f9fb', floorAlt: '#f4f7fa', grout: '#edf1f5',
-    wall: '#e3e9ef', wallEdge: '#ccd7e1', wallTop: '#eef3f7',
-    zone: ['#e9f2f9', '#e8f4f1', '#eef0f9', '#e7eff7'],
+    floor: '#edf6ff', floorAlt: '#e7f1ff', grout: '#dceafb',
+    wall: '#c9e1fa', wallEdge: '#a2c7ec', wallTop: '#e0efff',
+    zone: ['#dbeeff', '#d8f3fa', '#e7eaff', '#dce9fb'],
     zoneEdge: ['#c7dcea', '#c4ded6', '#d0d4e8', '#c2d4e4'],
     white: '#ffffff', furniture: '#ffffff', furnitureEdge: '#b9c6d3',
-    blue: '#0067ac', navy: '#003b73', mint: '#6fd0bb', red: '#c0392b',
+    blue: '#006acc', navy: '#063671', sky: '#67d8ff', red: '#c0392b',
     steel: '#dbe4ec'
   };
 
@@ -18,11 +18,6 @@
     cheer: { calm: 1, rush: 9, closed: 0 },
     collab: { calm: 3, rush: 14, closed: 0 },
     pickup: { calm: 2, rush: 11, closed: 0 }
-  };
-
-  var PIXEL_FONT = {
-    2: ['111', '001', '111', '100', '111'],
-    0: ['111', '101', '101', '101', '111']
   };
 
   function rect(ctx, x, y, w, h, fill, stroke) {
@@ -78,7 +73,7 @@
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(140, 4, 2, 2);
     ctx.fillRect(148, 8, 2, 2);
-    ctx.fillStyle = PAL.mint;
+    ctx.fillStyle = PAL.sky;
     ctx.fillRect(151, 4, 5, 3);
     ctx.fillRect(141, 8, 3, 2);
   }
@@ -99,14 +94,14 @@
       ctx.fillStyle = PAL.steel;
       ctx.fillRect(rx + 2, y + 14, 42, 1);
       for (var s = 0; s < 6; s++) {
-        shirt(ctx, rx + 4 + s * 7, y + 15, s % 3 === 0 ? PAL.blue : s % 3 === 1 ? PAL.white : PAL.mint);
+        shirt(ctx, rx + 4 + s * 7, y + 15, s % 3 === 0 ? PAL.blue : s % 3 === 1 ? PAL.white : PAL.sky);
       }
     }
     // fitting rooms
     rect(ctx, x + 8, y + 28, 28, 18, '#f3f7fb', PAL.furnitureEdge);
     ctx.fillStyle = PAL.steel;
     ctx.fillRect(x + 22, y + 28, 1, 18);
-    ctx.fillStyle = PAL.mint;
+    ctx.fillStyle = PAL.sky;
     ctx.fillRect(x + 9, y + 29, 12, 2);
     ctx.fillRect(x + 23, y + 29, 12, 2);
     // mirror
@@ -118,7 +113,7 @@
     ctx.fillStyle = PAL.navy;
     ctx.fillRect(x + 94, y + 32, 12, 2);
     ctx.fillRect(x + 94, y + 36, 9, 2);
-    ctx.fillStyle = PAL.mint;
+    ctx.fillStyle = PAL.sky;
     ctx.fillRect(x + 94, y + 40, 12, 2);
   }
 
@@ -127,7 +122,7 @@
     // shelf A: folded towels
     rect(ctx, x + 8, y + 6, 46, 13, PAL.furniture, PAL.furnitureEdge);
     for (var i = 0; i < 5; i++) {
-      ctx.fillStyle = i % 2 ? PAL.blue : PAL.mint;
+      ctx.fillStyle = i % 2 ? PAL.blue : PAL.sky;
       ctx.fillRect(x + 11 + i * 8, y + 9, 6, 3);
       ctx.fillStyle = PAL.navy;
       ctx.fillRect(x + 11 + i * 8, y + 13, 6, 3);
@@ -157,7 +152,7 @@
     rect(ctx, x + 8, y + 8, 44, 18, PAL.furniture, PAL.furnitureEdge);
     for (var i = 0; i < 8; i++) {
       var px = x + 11 + (i % 4) * 10, py = y + 11 + Math.floor(i / 4) * 8;
-      ctx.fillStyle = i % 3 === 0 ? PAL.blue : i % 3 === 1 ? '#dceefb' : PAL.mint;
+      ctx.fillStyle = i % 3 === 0 ? PAL.blue : i % 3 === 1 ? '#dceefb' : PAL.sky;
       ctx.fillRect(px, py, 6, 6);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(px + 1, py + 1, 2, 2);
@@ -182,7 +177,7 @@
       ctx.fillStyle = PAL.navy;
       ctx.fillRect(jx + 5, y + 9, 4, 3);
       ctx.fillRect(jx + 5, y + 13, 4, 10);
-      ctx.fillStyle = j === 1 ? PAL.mint : '#d9d4c7';
+      ctx.fillStyle = j === 1 ? PAL.sky : '#d9d4c7';
       ctx.fillRect(jx + 4, y + 22, 6, 1);
     }
   }
@@ -217,124 +212,7 @@
     ctx.fillRect(134, 187, 32, 1);
   }
 
-  var LEG_PHASES = [
-    { l: { x: -7, y: -3 }, r: { x: 3, y: -3 }, arm: 0, bob: 0 },
-    { l: { x: -8, y: -4 }, r: { x: 4, y: -2 }, arm: 2, bob: 0 },
-    { l: { x: -6, y: -3 }, r: { x: 2, y: -3 }, arm: 0, bob: -1 },
-    { l: { x: -5, y: -2 }, r: { x: 2, y: -4 }, arm: -2, bob: 0 }
-  ];
-
-  function drawFan(ctx, x, y, dir, phase, moving) {
-    var P = {
-      skin: '#f2c9a6', hair: '#2a211c', white: '#ffffff', blue: '#0067ac',
-      navy: '#123a5e', mint: '#6fd0bb', shoe: '#ffffff', sole: '#a9b8c6', eye: '#1d2733'
-    };
-    var ph = moving ? LEG_PHASES[phase % 4] : LEG_PHASES[0];
-    ctx.save();
-    ctx.translate(Math.round(x), Math.round(y));
-    ctx.fillStyle = 'rgba(16,24,32,0.15)';
-    ctx.beginPath();
-    ctx.ellipse(0, -1, 8, 2.6, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    if (dir === 'right') ctx.scale(-1, 1);
-    var side = dir === 'left' || dir === 'right';
-    var back = dir === 'up';
-    var bob = ph.bob;
-
-    // shoes and legs
-    ctx.fillStyle = P.sole;
-    ctx.fillRect(ph.l.x, ph.l.y + 3, 4, 1);
-    ctx.fillRect(ph.r.x, ph.r.y + 3, 4, 1);
-    ctx.fillStyle = P.shoe;
-    ctx.fillRect(ph.l.x, ph.l.y, 4, 3);
-    ctx.fillRect(ph.r.x, ph.r.y, 4, 3);
-    ctx.fillStyle = P.skin;
-    ctx.fillRect(ph.l.x + 1, ph.l.y - 4, 3, 5);
-    ctx.fillRect(ph.r.x + 1, ph.r.y - 4, 3, 5);
-
-    // shorts
-    ctx.fillStyle = P.navy;
-    ctx.fillRect(-7, -14 + bob, 14, 6);
-    ctx.fillStyle = P.mint;
-    ctx.fillRect(-7, -10 + bob, 14, 1);
-
-    // arms
-    ctx.fillStyle = P.blue;
-    ctx.fillRect(-10, -25 + bob, 3, 7 + ph.arm);
-    ctx.fillRect(7, -25 + bob, 3, 7 - ph.arm);
-    ctx.fillStyle = P.skin;
-    ctx.fillRect(-10, -18 + ph.arm + bob, 3, 3);
-    ctx.fillRect(7, -18 - ph.arm + bob, 3, 3);
-
-    // jersey
-    ctx.fillStyle = P.white;
-    ctx.fillRect(-8, -27 + bob, 16, 14);
-    ctx.fillStyle = P.blue;
-    ctx.fillRect(-9, -27 + bob, 18, 5);
-    ctx.fillStyle = P.mint;
-    ctx.fillRect(-8, -22 + bob, 1, 9);
-    ctx.fillRect(7, -22 + bob, 1, 9);
-    ctx.fillStyle = P.navy;
-    ctx.fillRect(-8, -14 + bob, 16, 1);
-
-    // chest number 20
-    pixelGlyph(ctx, '2', -3, -21 + bob, 1, P.navy);
-    pixelGlyph(ctx, '0', 1, -21 + bob, 1, P.navy);
-    // neck
-    ctx.fillStyle = P.skin;
-    ctx.fillRect(-1, -29 + bob, 3, 2);
-
-    // head
-    if (side) {
-      ctx.fillStyle = P.skin;
-      ctx.fillRect(-4, -38 + bob, 10, 10);
-      ctx.fillStyle = P.hair;
-      ctx.fillRect(-6, -39 + bob, 8, 12);
-      ctx.fillRect(-6, -39 + bob, 12, 4);
-      ctx.fillStyle = P.mint;
-      ctx.fillRect(-6, -34 + bob, 11, 1);
-      ctx.fillStyle = P.eye;
-      ctx.fillRect(3, -33 + bob, 1, 2);
-      ctx.fillStyle = '#d99a7c';
-      ctx.fillRect(4, -29 + bob, 1, 1);
-    } else {
-      ctx.fillStyle = P.skin;
-      ctx.fillRect(-6, -38 + bob, 12, 10);
-      ctx.fillStyle = P.hair;
-      ctx.fillRect(-7, -39 + bob, 14, 5);
-      if (back) {
-        ctx.fillRect(-7, -35 + bob, 14, 7);
-        ctx.fillStyle = P.mint;
-        ctx.fillRect(-7, -35 + bob, 14, 1);
-      } else {
-        ctx.fillRect(-7, -35 + bob, 2, 6);
-        ctx.fillRect(5, -35 + bob, 2, 6);
-        ctx.fillRect(-4, -34 + bob, 8, 1);
-        ctx.fillStyle = P.mint;
-        ctx.fillRect(-7, -35 + bob, 14, 1);
-        ctx.fillStyle = P.eye;
-        ctx.fillRect(-3, -32 + bob, 1, 2);
-        ctx.fillRect(2, -32 + bob, 1, 2);
-        ctx.fillStyle = '#d99a7c';
-        ctx.fillRect(-1, -29 + bob, 2, 1);
-      }
-    }
-    ctx.restore();
-  }
-
-  function pixelGlyph(ctx, ch, x, y, size, color) {
-    var glyph = PIXEL_FONT[ch];
-    if (!glyph) return;
-    ctx.fillStyle = color;
-    for (var r = 0; r < glyph.length; r++) {
-      for (var c = 0; c < glyph[r].length; c++) {
-        if (glyph[r][c] === '1') ctx.fillRect(x + c * size, y + r * size, size, size);
-      }
-    }
-  }
-
-  function ZoneMap(root) {
+  function ZoneMap(root, portrait) {
     var canvas = root.querySelector('canvas');
     var ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = false;
@@ -347,7 +225,7 @@
     var tabButtons = [];
 
     var state = {
-      x: 150, y: 194, dir: 'down', phase: 0, walking: false,
+      x: 150, y: 194, phase: 0, walking: false,
       path: [], targetZone: null, raf: 0, last: 0, bubbleText: '', tour: false
     };
 
@@ -422,12 +300,18 @@
         ctx.fillRect(Math.round(end.x) - 4, Math.round(end.y) - 41, 8, 4);
       }
 
-      drawFan(ctx, state.x, state.y, state.dir, state.phase, state.walking);
-    }
+      if (!portrait.complete || !portrait.naturalWidth) return;
 
-    function dirFor(dx, dy) {
-      if (Math.abs(dx) > Math.abs(dy)) return dx < 0 ? 'left' : 'right';
-      return dy < 0 ? 'up' : 'down';
+      var x = Math.round(state.x);
+      var y = Math.round(state.y);
+      var height = 43;
+      var width = Math.round(height * portrait.naturalWidth / portrait.naturalHeight);
+      var bob = state.walking && state.phase % 2 ? -1 : 0;
+      rect(ctx, x - 8, y, 16, 2, '#123a5e35');
+      ctx.save();
+      ctx.translate(x, y + bob);
+      ctx.drawImage(portrait, -width / 2, -height, width, height);
+      ctx.restore();
     }
 
     // Aisle network. Every stand point connects to exactly one node.
@@ -516,7 +400,6 @@
         var dx = p.x - state.x, dy = p.y - state.y;
         var dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < 0.6) { state.path.shift(); continue; }
-        state.dir = dirFor(dx, dy);
         if (dist <= remaining) {
           state.x = p.x; state.y = p.y;
           remaining -= dist;
@@ -537,7 +420,6 @@
       if (arrived) {
         state.walking = false;
         state.startAt = 0;
-        state.dir = 'down';
         state.phase = 0;
         draw();
         syncBubble();
@@ -738,6 +620,7 @@
       syncBubble();
     });
 
+    portrait.addEventListener('load', draw);
     syncChips();
     setStatus();
     draw();
