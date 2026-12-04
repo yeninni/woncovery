@@ -171,7 +171,7 @@
         marking: !!(product.marking && marking),
         qty: qty
       });
-      WON.toast(product.name + '을(를) 장바구니에 담았습니다');
+      WON.toast('장바구니에 담았습니다');
       close();
     });
 

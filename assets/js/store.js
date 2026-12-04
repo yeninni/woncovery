@@ -106,7 +106,7 @@
     {
       id: 'marking-kit', name: '선수 마킹 패키지', cat: 'marking', price: 20000,
       art: 'number', sizes: ['어센틱', '레플리카'], playerPick: true,
-      desc: '등번호와 이름을 새로 부착하고 15분 뒤 데스크에서 찾아갑니다'
+      desc: '등번호와 이름을 새로 부착하고 15분 뒤 데스크에서 찾아갑니다', priceNote: '제안가'
     },
     {
       id: 'cheer-stick', name: '공식 응원봉', cat: 'cheer', price: 45000,

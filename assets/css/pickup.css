@@ -12,7 +12,8 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 0 24px;
+  padding-top: 14px;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 26px;
 }
@@ -280,8 +281,8 @@
   .pickup-sim { align-items: flex-start; }
   .ticket { grid-template-columns: 1fr; }
   .ticket-side {
-    flex-direction: row;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: flex-start;
     padding: 18px;
     border-left: 0;
@@ -294,7 +295,7 @@
   .page-head-row .pickup-sim { width: 100%; }
   .pickup-sim .seg { width: 100%; }
   .pickup-sim .seg button { flex: 1; justify-content: center; }
-  .steps { gap: 8px; padding: 10px 0 18px; margin-bottom: 18px; }
+  .steps { gap: 8px; padding-top: 10px; padding-bottom: 18px; margin-bottom: 18px; }
   .step { font-size: 11px; gap: 5px; }
   .step b { width: 20px; height: 20px; font-size: 8.5px; }
   .step-arrow { font-size: 9px; }

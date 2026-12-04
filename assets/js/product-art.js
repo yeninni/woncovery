@@ -44,10 +44,22 @@
     return s;
   }
 
+  function clubMark(x, y, size, dark, light) {
+    var gap = Math.max(1, Math.round(size * 0.12));
+    var unit = (size - gap) / 2;
+    var out = '<g>';
+    out += '<rect x="' + x + '" y="' + y + '" width="' + unit + '" height="' + unit + '" fill="' + (dark || '#003b73') + '"/>';
+    out += '<rect x="' + (x + unit + gap) + '" y="' + y + '" width="' + unit + '" height="' + unit + '" fill="' + (light || '#6fd0bb') + '"/>';
+    out += '<rect x="' + x + '" y="' + (y + unit + gap) + '" width="' + unit + '" height="' + unit + '" fill="' + (light || '#6fd0bb') + '"/>';
+    out += '<rect x="' + (x + unit + gap) + '" y="' + (y + unit + gap) + '" width="' + unit + '" height="' + unit + '" fill="' + (dark || '#003b73') + '"/>';
+    out += '</g>';
+    return out;
+  }
+
   function jersey(colorway, number, label) {
     var c = PALETTE[colorway] || PALETTE.home;
     var id = 'j' + (++uid);
-    var body = 'M84 56 L104 56 Q120 82 136 56 L156 56 C162 56 166 60 166 66 L166 202 Q166 210 158 210 L82 210 Q74 210 74 202 L74 66 C74 60 78 56 84 56 Z';
+    var body = 'M84 56 L106 56 Q120 73 134 56 L156 56 C162 56 166 60 166 66 L166 202 Q166 210 158 210 L82 210 Q74 210 74 202 L74 66 C74 60 78 56 84 56 Z';
     var s = shadow(120, 218, 64);
     s += '<path d="M80 62 L46 80 L62 118 L80 108 Z" fill="' + c.sleeve + '" stroke="' + c.line + '" stroke-width="2"/>';
     s += '<path d="M160 62 L194 80 L178 118 L160 108 Z" fill="' + c.sleeve + '" stroke="' + c.line + '" stroke-width="2"/>';
@@ -60,23 +72,22 @@
     s += '<rect x="74" y="120" width="6" height="92" fill="' + c.accent + '"/>';
     s += '<rect x="160" y="120" width="6" height="92" fill="' + c.accent + '"/>';
     var dots = '';
-    for (var row = 0; row < 11; row++) {
-      for (var col = 0; col < 8; col++) {
-        var x = 86 + col * 10 + (row % 2 ? 5 : 0);
-        var y = 98 + row * 10;
+    for (var row = 0; row < 10; row++) {
+      for (var col = 0; col < 7; col++) {
+        var x = 86 + col * 11 + (row % 2 ? 5 : 0);
+        var y = 100 + row * 11;
         if (x > 158) continue;
-        dots += '<circle cx="' + x + '" cy="' + y + '" r="1.5" fill="' + c.dot + '" opacity="0.38"/>';
+        dots += '<circle cx="' + x + '" cy="' + y + '" r="1.1" fill="' + c.dot + '" opacity="0.26"/>';
       }
     }
     s += dots;
     s += '<rect x="74" y="200" width="92" height="10" fill="' + c.trim + '"/>';
     s += '</g>';
-    s += '<path d="M104 56 Q120 82 136 56" fill="none" stroke="' + c.trim + '" stroke-width="6" stroke-linecap="round"/>';
-    s += '<path d="M104 56 Q120 82 136 56" fill="none" stroke="' + c.body + '" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>';
+    s += '<path d="M106 56 Q120 73 134 56" fill="none" stroke="' + c.trim + '" stroke-width="5" stroke-linecap="round"/>';
+    s += '<path d="M106 56 Q120 73 134 56" fill="none" stroke="' + c.body + '" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>';
     s += '<text x="121" y="164" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="52" font-weight="800" fill="' + c.number + '" letter-spacing="-2">' + number + '</text>';
-    s += '<text x="121" y="186" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="9" font-weight="700" fill="' + c.number + '" opacity="0.75" letter-spacing="1.4">WOORI WON</text>';
-    s += emblem(95, 112, 11, c.trim);
-    s += '<text x="152" y="112" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="7" font-weight="700" fill="' + c.number + '" opacity="0.7">2026-27</text>';
+    s += '<text x="121" y="187" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="9.5" font-weight="700" fill="' + c.number + '" opacity="0.8" letter-spacing="0.8">WOORI WON</text>';
+    s += clubMark(88, 100, 14, c.trim === '#003b73' ? c.number : c.trim, c.accent);
     return svg(s, label || '우리카드 우리WON 유니폼');
   }
 
@@ -93,7 +104,6 @@
       s += '<text x="120" y="86" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="8" font-weight="700" fill="#5d6a78" letter-spacing="1.2">PLAYER TOWEL</text>';
     } else {
       s += emblem(120, 116, 34, '#003b73');
-      s += '<text x="120" y="86" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="8" font-weight="700" fill="#5d6a78" letter-spacing="1.2">2026-27 EMBLEM</text>';
       s += '<text x="120" y="164" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="8" font-weight="700" fill="#5d6a78" letter-spacing="1.6">SEOUL JANGCHUNG</text>';
     }
     for (var i = 0; i < 12; i++) {

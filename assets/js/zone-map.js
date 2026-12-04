@@ -4,7 +4,7 @@
 
   var W = 300, H = 200;
   var PAL = {
-    floor: '#f7f9fb', floorAlt: '#f2f5f8', grout: '#e8edf2',
+    floor: '#f7f9fb', floorAlt: '#f4f7fa', grout: '#edf1f5',
     wall: '#e3e9ef', wallEdge: '#ccd7e1', wallTop: '#eef3f7',
     zone: ['#e9f2f9', '#e8f4f1', '#eef0f9', '#e7eff7'],
     zoneEdge: ['#c7dcea', '#c4ded6', '#d0d4e8', '#c2d4e4'],
@@ -21,38 +21,9 @@
   };
 
   var PIXEL_FONT = {
-    W: ['10001', '10001', '10101', '11011', '10001'],
-    O: ['01110', '10001', '10001', '10001', '01110'],
-    N: ['10001', '11001', '10101', '10011', '10001'],
-    P: ['11110', '10001', '11110', '10000', '10000'],
-    I: ['111', '010', '010', '010', '111'],
-    C: ['01111', '10000', '10000', '10000', '01111'],
-    K: ['10001', '10010', '11100', '10010', '10001'],
-    U: ['10001', '10001', '10001', '10001', '01110'],
-    E: ['11111', '10000', '11110', '10000', '11111'],
-    S: ['01111', '10000', '01110', '00001', '11110'],
-    A: ['01110', '10001', '11111', '10001', '10001'],
-    L: ['10000', '10000', '10000', '10000', '11111'],
     2: ['111', '001', '111', '100', '111'],
-    0: ['111', '101', '101', '101', '111'],
-    6: ['111', '100', '111', '101', '111'],
-    7: ['111', '001', '010', '010', '010']
+    0: ['111', '101', '101', '101', '111']
   };
-
-  function pixelText(ctx, text, x, y, size, color) {
-    ctx.fillStyle = color;
-    var cx = x;
-    for (var i = 0; i < text.length; i++) {
-      var glyph = PIXEL_FONT[text[i]];
-      if (!glyph) { cx += size * 3; continue; }
-      for (var r = 0; r < glyph.length; r++) {
-        for (var c = 0; c < glyph[r].length; c++) {
-          if (glyph[r][c] === '1') ctx.fillRect(cx + c * size, y + r * size, size, size);
-        }
-      }
-      cx += (glyph[0].length + 1) * size;
-    }
-  }
 
   function rect(ctx, x, y, w, h, fill, stroke) {
     ctx.fillStyle = fill;
@@ -98,10 +69,18 @@
     ctx.fillStyle = PAL.wallEdge;
     ctx.fillRect(3, 12, 1, H - 12);
     ctx.fillRect(W - 4, 12, 1, H - 12);
-    pixelText(ctx, 'WON', 131, 1, 2, PAL.navy);
+    // Pixel club mark on the back wall
+    ctx.fillStyle = PAL.navy;
+    ctx.fillRect(138, 2, 6, 6);
+    ctx.fillRect(146, 2, 6, 6);
+    ctx.fillRect(138, 10, 6, 1);
+    ctx.fillRect(146, 10, 6, 1);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(140, 4, 2, 2);
+    ctx.fillRect(148, 8, 2, 2);
     ctx.fillStyle = PAL.mint;
-    ctx.fillRect(122, 5, 4, 2);
-    ctx.fillRect(174, 5, 4, 2);
+    ctx.fillRect(151, 4, 5, 3);
+    ctx.fillRect(141, 8, 3, 2);
   }
 
   function drawZoneBase(ctx, z, i) {
@@ -187,17 +166,21 @@
     rect(ctx, x + 8, y + 30, 20, 10, '#e8eef4', PAL.furnitureEdge);
     ctx.fillStyle = PAL.blue;
     ctx.fillRect(x + 11, y + 33, 14, 4);
-    // jacket rack
-    rect(ctx, x + 58, y + 6, 50, 34, PAL.furniture, PAL.furnitureEdge);
+    // jacket rack with three varsity jackets
+    rect(ctx, x + 58, y + 4, 50, 30, PAL.furniture, PAL.furnitureEdge);
     ctx.fillStyle = PAL.steel;
-    ctx.fillRect(x + 60, y + 16, 46, 1);
+    ctx.fillRect(x + 60, y + 7, 46, 1);
     for (var j = 0; j < 3; j++) {
-      var jx = x + 64 + j * 14;
-      ctx.fillStyle = j === 1 ? '#f3f0e8' : '#e9eef4';
-      ctx.fillRect(jx, y + 9, 10, 12);
+      var jx = x + 62 + j * 15;
+      ctx.fillStyle = j === 0 ? '#f3f0e8' : j === 1 ? '#dfe9f1' : '#f3f0e8';
+      ctx.fillRect(jx + 2, y + 9, 10, 16);
+      ctx.fillRect(jx, y + 9, 2, 9);
+      ctx.fillRect(jx + 12, y + 9, 2, 9);
       ctx.fillStyle = PAL.navy;
-      ctx.fillRect(jx, y + 9, 3, 12);
-      ctx.fillRect(jx + 7, y + 9, 3, 12);
+      ctx.fillRect(jx + 5, y + 9, 4, 3);
+      ctx.fillRect(jx + 5, y + 13, 4, 10);
+      ctx.fillStyle = j === 1 ? PAL.mint : '#d9d4c7';
+      ctx.fillRect(jx + 4, y + 22, 6, 1);
     }
   }
 
@@ -206,7 +189,6 @@
     rect(ctx, x + 4, y + 6, 74, 16, PAL.furniture, PAL.furnitureEdge);
     ctx.fillStyle = PAL.blue;
     ctx.fillRect(x + 4, y + 6, 74, 3);
-    pixelText(ctx, 'PICKUP', x + 36, y + 11, 1, PAL.navy);
     for (var i = 0; i < 3; i++) {
       ctx.fillStyle = '#e9f2f8';
       ctx.fillRect(x + 10 + i * 22, y + 12, 8, 5);
@@ -354,10 +336,12 @@
     var ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = false;
     var chips = root.querySelector('.map-zones');
+    var tabsEl = root.querySelector('.zone-tabs');
     var statusEl = root.querySelector('.map-status');
     var bubble = root.querySelector('.map-bubble');
     var panelEl = root.querySelector('.zone-panel');
     var zoneButtons = [];
+    var tabButtons = [];
 
     var state = {
       x: 150, y: 194, dir: 'down', phase: 0, walking: false,
@@ -390,7 +374,7 @@
       if (!bubble) return;
       bubble.textContent = state.bubbleText || bubbleFor(currentZone());
       var left = Math.max(14, Math.min(86, (state.x / W) * 100));
-      var top = ((state.y - 44) / H) * 100;
+      var top = ((state.y - 49) / H) * 100;
       bubble.style.left = left + '%';
       bubble.style.top = top + '%';
       bubble.classList.toggle('is-hidden', state.bubbleText === '');
@@ -627,7 +611,7 @@
       WON.ZONES.forEach(function (z) { if (z.id === id) zone = z; });
       if (!zone) return;
       state.targetZone = id;
-      zoneButtons.forEach(function (b) {
+      zoneButtons.concat(tabButtons).forEach(function (b) {
         b.setAttribute('aria-pressed', b.getAttribute('data-zone') === id ? 'true' : 'false');
       });
       renderPanel(zone);
@@ -643,7 +627,7 @@
     function reset() {
       state.tour = false;
       state.targetZone = null;
-      zoneButtons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      zoneButtons.concat(tabButtons).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
       var entrance = { id: 'entrance', stand: { x: 150, y: 194 } };
       state.bubbleText = '';
       setStatus();
@@ -688,26 +672,49 @@
       b.style.top = (z.rect.y / H) * 100 + '%';
       b.style.width = (z.rect.w / W) * 100 + '%';
       b.style.height = (z.rect.h / H) * 100 + '%';
-      b.innerHTML = '<span class="zone-chip"><i class="zone-dot" aria-hidden="true"></i>' + z.no + ' ' + z.short + '</span>';
       b.addEventListener('click', function () {
         state.tour = false;
         selectZone(z.id);
       });
       chips.appendChild(b);
       zoneButtons.push(b);
+
+      var t = document.createElement('button');
+      t.type = 'button';
+      t.className = 'zone-tab';
+      t.setAttribute('data-zone', z.id);
+      t.setAttribute('aria-pressed', 'false');
+      t.innerHTML = '<span class="zt-top"><i class="zone-dot" aria-hidden="true"></i>' + z.no + '</span>' +
+        '<span class="zt-name">' + z.short + '</span>' +
+        '<span class="zt-wait"></span>';
+      t.addEventListener('click', function () {
+        state.tour = false;
+        selectZone(z.id);
+      });
+      tabsEl.appendChild(t);
+      tabButtons.push(t);
     });
 
     function syncChips() {
       var sc = WON.currentScenario();
       WON.ZONES.forEach(function (z, i) {
-        var b = zoneButtons[i];
-        if (!b) return;
         var alert = z.items.some(function (id) {
           var p = WON.productById(id);
           return p && WON.stockFor(p, sc.id).state === 'out';
         });
-        b.querySelector('.zone-dot').classList.toggle('is-alert', alert);
-        b.querySelector('.zone-dot').classList.toggle('is-off', !sc.open);
+        [zoneButtons[i], tabButtons[i]].forEach(function (b) {
+          if (!b) return;
+          var dot = b.querySelector('.zone-dot');
+          if (dot) {
+            dot.classList.toggle('is-alert', alert);
+            dot.classList.toggle('is-off', !sc.open);
+          }
+        });
+        var t = tabButtons[i];
+        if (t) {
+          var wait = t.querySelector('.zt-wait');
+          if (wait) wait.textContent = sc.open ? '대기 ' + WAIT[z.id][sc.id] + '분' : '운영 전';
+        }
       });
     }
 
@@ -733,6 +740,8 @@
     syncBubble();
     renderPanel(WON.ZONES[0]);
     state.targetZone = 'uniform';
+    zoneButtons[0].setAttribute('aria-pressed', 'true');
+    tabButtons[0].setAttribute('aria-pressed', 'true');
 
     return { select: selectZone, reset: reset, tour: tour };
   }

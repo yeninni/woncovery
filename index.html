@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>가상 굿즈존 | WONCOVERY</title>
 <meta name="description" content="우리카드 우리WON 배구단의 가상 굿즈존과 장충 픽업 서비스 제안. 구역별 재고와 대기를 확인하고 수령 시간을 예약하세요.">
+<meta name="theme-color" content="#003b73">
+<meta property="og:type" content="website">
+<meta property="og:title" content="가상 굿즈존 | WONCOVERY">
+<meta property="og:description" content="우리카드 우리WON 배구단의 가상 굿즈존과 장충 픽업 서비스 제안. 구역별 재고와 대기를 확인하고 수령 시간을 예약하세요.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="assets/fonts/PretendardVariable.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
@@ -104,7 +108,7 @@
         <p class="desc">구역을 누르면 캐릭터가 그 자리로 걸어가 재고와 대기를 알려 줍니다. 부스 안내가 없던 자리에 이 배치도 하나를 붙이는 것이 이 제안의 시작입니다.</p>
       </div>
       <div class="zone-actions">
-        <button type="button" class="btn btn-outline btn-sm" data-reset>입구로</button>
+        <button type="button" class="btn btn-outline" data-reset>입구로</button>
         <button type="button" class="btn btn-primary" data-tour>구경 시작</button>
       </div>
     </div>
@@ -121,6 +125,7 @@
           <div class="map-bubble is-hidden" aria-hidden="true"></div>
         </div>
         <div class="map-status" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span>12:00 기준 네 구역 모두 운영 중, 평균 대기 2분</div>
+        <div class="zone-tabs" role="group" aria-label="구역 바로 선택"></div>
         <div class="map-legend">
           <span><i class="lg lg-char" aria-hidden="true"></i>안내 캐릭터</span>
           <span><i class="lg lg-route" aria-hidden="true"></i>이동 경로</span>
@@ -172,10 +177,10 @@
         <span role="columnheader">구분</span><span role="columnheader">지금</span><span role="columnheader">WONCOVERY</span>
       </div>
       <div class="compare-row" role="row">
-        <span role="rowheader">판매</span><span>경기일 팝업 부스</span><span class="is-new">상시 온라인 스토어</span>
+        <span role="rowheader">판매</span><span>리그 통합몰과 팝업 부스</span><span class="is-new">구단 스토어와 당일 픽업</span>
       </div>
       <div class="compare-row" role="row">
-        <span role="rowheader">재고</span><span>가서 직접 확인</span><span class="is-new">구역별 재고와 대기 공개</span>
+        <span role="rowheader">재고</span><span>현장 재고는 가서 확인</span><span class="is-new">구역별 재고와 대기 공개</span>
       </div>
       <div class="compare-row" role="row">
         <span role="rowheader">마킹</span><span>현장 접수 후 대기</span><span class="is-new">주문 단계에서 선수 선택</span>

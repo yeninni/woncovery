@@ -129,7 +129,7 @@
       });
     }
 
-    document.querySelector('[data-catalog-count]').textContent = count ? count + '개 담김' : '14종';
+    document.querySelector('[data-catalog-count]').textContent = '14종';
     document.querySelector('[data-catalog-time]').textContent = WON.currentScenario().clock + ' 기준';
   }
 
@@ -160,11 +160,28 @@
   renderCart();
   renderPlayers();
 
+  function syncScenario() {
+    var sc = WON.currentScenario();
+    document.querySelectorAll('[data-scenario]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-scenario') === sc.id ? 'true' : 'false');
+    });
+    var note = document.querySelector('[data-stock-note]');
+    if (note) note.textContent = (sc.open ? sc.clock : '비경기일') + ' 기준 재고';
+  }
+
+  document.querySelectorAll('[data-scenario]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      WON.setScenario(b.getAttribute('data-scenario'));
+    });
+  });
+
   window.addEventListener('won:cart', renderCart);
   window.addEventListener('won:scenario', function () {
     renderGoods();
     renderCart();
+    syncScenario();
   });
+  syncScenario();
 
   document.querySelector('[data-cart-cta]').addEventListener('click', function (e) {
     if (WON.cart.count() === 0) {

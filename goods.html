@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>굿즈 목록 | WONCOVERY</title>
 <meta name="description" content="26/27 유니폼, 응원용품, 무신사 윈터 콜렉션, 픽스팟 폰케이스까지. 장충 픽업으로 담아 보세요.">
+<meta name="theme-color" content="#003b73">
+<meta property="og:type" content="website">
+<meta property="og:title" content="굿즈 목록 | WONCOVERY">
+<meta property="og:description" content="26/27 유니폼, 응원용품, 무신사 윈터 콜렉션, 픽스팟 폰케이스까지. 장충 픽업으로 담아 보세요.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="assets/fonts/PretendardVariable.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
@@ -50,6 +54,18 @@
     </div>
   </section>
 
+  <section class="wrap">
+    <div class="stock-sim" aria-label="재고 시뮬레이션 설정">
+      <span class="stock-sim-label">재고 시뮬레이션</span>
+      <div class="seg" role="group" aria-label="운영 상황 선택">
+        <button type="button" data-scenario="calm" aria-pressed="true">경기 2시간 전</button>
+        <button type="button" data-scenario="rush" aria-pressed="false">경기 30분 전</button>
+        <button type="button" data-scenario="closed" aria-pressed="false">비경기일</button>
+      </div>
+      <span class="stock-sim-note" data-stock-note>12:00 기준 재고</span>
+    </div>
+  </section>
+
   <section class="wrap goods-layout">
     <div class="goods-main">
       <div class="filter-bar" role="group" aria-label="카테고리 필터">
@@ -85,7 +101,7 @@
         <h2 id="marking-title">선수별 마킹</h2>
         <p class="desc">2026-27 등록 명단 기준입니다. 등번호를 고르면 유니폼 옵션까지 한 번에 담깁니다. 마킹은 접수 후 15분이면 픽업 데스크에서 받을 수 있습니다.</p>
       </div>
-      <span class="tag tag-blue">마킹 추가 20,000원</span>
+      <span class="tag tag-blue">마킹 추가 20,000원, 제안가</span>
     </div>
     <ul class="player-grid" id="playerGrid"></ul>
     <p class="grid-note">이상현은 2026년 상무 입대로 등록 명단에서 빠졌습니다. 등번호와 포지션은 KOVO 등록 정보를 따랐습니다.</p>

@@ -90,10 +90,10 @@
 
     var step2 = document.querySelector('[data-step="2"]');
     var step1 = document.querySelector('[data-step="1"]');
-    step1.classList.toggle('is-active', !selectedSlot);
-    step1.classList.toggle('is-done', !!selectedSlot);
-    step2.classList.toggle('is-active', !!count);
-    step2.classList.toggle('is-done', !!selectedSlot);
+    step1.classList.toggle('is-active', count === 0);
+    step1.classList.toggle('is-done', count > 0);
+    step2.classList.toggle('is-active', count > 0 && !selectedSlot);
+    step2.classList.toggle('is-done', !!selectedSlot && count > 0);
   }
 
   function makeCode() {
@@ -136,6 +136,7 @@
     document.querySelector('[data-step="3"]').classList.add('is-active');
     document.querySelector('[data-step="1"]').classList.remove('is-active');
     document.querySelector('[data-step="2"]').classList.remove('is-active');
+    document.querySelector('[data-step="1"]').classList.add('is-done');
     document.querySelector('[data-step="2"]').classList.add('is-done');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     WON.cart.clear();
