@@ -212,10 +212,10 @@
     ctx.fillRect(134, 187, 32, 1);
   }
 
-  function ZoneMap(root, portrait) {
+  function ZoneMap(root) {
     var canvas = root.querySelector('canvas');
     var ctx = canvas.getContext('2d');
-    ctx.imageSmoothingEnabled = false;
+    var guide = root.querySelector('.map-guide');
     var chips = root.querySelector('.map-zones');
     var tabsEl = root.querySelector('.zone-tabs');
     var statusEl = root.querySelector('.map-status');
@@ -300,18 +300,12 @@
         ctx.fillRect(Math.round(end.x) - 4, Math.round(end.y) - 41, 8, 4);
       }
 
-      if (!portrait.complete || !portrait.naturalWidth) return;
-
       var x = Math.round(state.x);
       var y = Math.round(state.y);
-      var height = 43;
-      var width = Math.round(height * portrait.naturalWidth / portrait.naturalHeight);
       var bob = state.walking && state.phase % 2 ? -1 : 0;
       rect(ctx, x - 8, y, 16, 2, '#123a5e35');
-      ctx.save();
-      ctx.translate(x, y + bob);
-      ctx.drawImage(portrait, -width / 2, -height, width, height);
-      ctx.restore();
+      guide.style.left = (x / W * 100) + '%';
+      guide.style.top = ((y + bob) / H * 100) + '%';
     }
 
     // Aisle network. Every stand point connects to exactly one node.
@@ -620,7 +614,6 @@
       syncBubble();
     });
 
-    portrait.addEventListener('load', draw);
     syncChips();
     setStatus();
     draw();

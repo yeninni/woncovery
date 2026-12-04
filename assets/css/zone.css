@@ -52,7 +52,7 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  min-height: 140px;
+  min-height: 224px;
   padding: 8px 12px;
   background:
     linear-gradient(#ffffff18 1px, transparent 1px) 0 0 / 16px 16px,
@@ -65,8 +65,9 @@
 
 .match-guide img {
   display: block;
-  width: auto;
-  height: 124px;
+  flex: none;
+  width: clamp(105px, 29vw, 132px);
+  height: auto;
 }
 
 .match-card {
@@ -251,6 +252,16 @@
 }
 
 .map-zones { position: absolute; inset: 0; }
+
+.map-guide {
+  position: absolute;
+  left: 50%;
+  top: 97%;
+  width: 9%;
+  height: auto;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
 
 .map-zone {
   position: absolute;

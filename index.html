@@ -62,7 +62,7 @@
         <span class="match-badge">가상 시뮬레이션</span>
       </div>
       <div class="match-guide">
-        <img data-guide-portrait src="assets/images/woori-guide.webp" width="268" height="480" alt="갈색 단발에 우리카드 우리WON 유니폼을 입은 픽셀 캐릭터">
+        <img src="assets/images/woori-guide.png" width="941" height="1672" alt="갈색 단발에 우리카드 우리WON 유니폼을 입은 픽셀 캐릭터">
         <span>우리WON 픽셀 가이드</span>
       </div>
       <div class="match-teams">
@@ -126,6 +126,7 @@
         <div class="map-stage">
           <canvas width="300" height="200" role="img" aria-label="장충체육관 가상 굿즈존 배치도. 유니폼과 마킹, 응원용품, 콜라보와 커스텀, 픽업 데스크 네 구역과 픽셀 안내 캐릭터가 보입니다."></canvas>
           <div class="map-zones" role="group" aria-label="구역 바로 선택"></div>
+          <img class="map-guide" src="assets/images/woori-guide.png" width="941" height="1672" alt="">
           <div class="map-bubble is-hidden" aria-hidden="true"></div>
         </div>
         <div class="map-status" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span>12:00 기준 네 구역 모두 운영 중, 평균 대기 2분</div>
@@ -224,7 +225,7 @@
 <script src="assets/js/zone-map.js"></script>
 <script>
 (function () {
-  WONZone.mount(document.querySelector('.zone-layout'), document.querySelector('[data-guide-portrait]'));
+  WONZone.mount(document.querySelector('.zone-layout'));
 
   // scenario controls
   var buttons = document.querySelectorAll('[data-scenario]');
