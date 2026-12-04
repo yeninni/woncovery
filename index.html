@@ -126,7 +126,11 @@
         <div class="map-stage">
           <canvas width="300" height="200" role="img" aria-label="장충체육관 가상 굿즈존 배치도. 유니폼과 마킹, 응원용품, 콜라보와 커스텀, 픽업 데스크 네 구역과 픽셀 안내 캐릭터가 보입니다."></canvas>
           <div class="map-zones" role="group" aria-label="구역 바로 선택"></div>
-          <img class="map-guide" src="assets/images/woori-guide.png" width="941" height="1672" alt="">
+          <div class="map-guide" data-facing="front" aria-hidden="true">
+            <img class="guide-front" src="assets/images/woori-guide.png" width="941" height="1672" alt="">
+            <img class="guide-side" src="assets/images/woori-guide-side.webp" width="941" height="1672" alt="">
+            <img class="guide-back" src="assets/images/woori-guide-back.webp" width="941" height="1672" alt="">
+          </div>
           <div class="map-bubble is-hidden" aria-hidden="true"></div>
         </div>
         <div class="map-status" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span>12:00 기준 네 구역 모두 운영 중, 평균 대기 2분</div>

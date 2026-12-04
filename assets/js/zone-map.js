@@ -225,7 +225,7 @@
     var tabButtons = [];
 
     var state = {
-      x: 150, y: 194, phase: 0, walking: false,
+      x: 150, y: 194, facing: 'front', phase: 0, walking: false,
       path: [], targetZone: null, raf: 0, last: 0, bubbleText: '', tour: false
     };
 
@@ -304,6 +304,7 @@
       var y = Math.round(state.y);
       var bob = state.walking && state.phase % 2 ? -1 : 0;
       rect(ctx, x - 8, y, 16, 2, '#123a5e35');
+      guide.dataset.facing = state.walking ? state.facing : 'front';
       guide.style.left = (x / W * 100) + '%';
       guide.style.top = ((y + bob) / H * 100) + '%';
     }
@@ -394,6 +395,11 @@
         var dx = p.x - state.x, dy = p.y - state.y;
         var dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < 0.6) { state.path.shift(); continue; }
+        if (Math.abs(dx) > Math.abs(dy)) {
+          state.facing = dx > 0 ? 'right' : 'left';
+        } else {
+          state.facing = dy > 0 ? 'front' : 'back';
+        }
         if (dist <= remaining) {
           state.x = p.x; state.y = p.y;
           remaining -= dist;

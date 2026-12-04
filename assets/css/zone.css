@@ -258,10 +258,24 @@
   left: 50%;
   top: 97%;
   width: 9%;
-  height: auto;
   transform: translate(-50%, -100%);
   pointer-events: none;
 }
+
+.map-guide img {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+
+.map-guide[data-facing="front"] .guide-front,
+.map-guide[data-facing="right"] .guide-side,
+.map-guide[data-facing="left"] .guide-side,
+.map-guide[data-facing="back"] .guide-back {
+  display: block;
+}
+
+.map-guide[data-facing="left"] .guide-side { transform: scaleX(-1); }
 
 .map-zone {
   position: absolute;
